@@ -2,7 +2,11 @@ import Link from "next/link";
 import { SignOutButton } from "@clerk/nextjs";
 import PageShell from "@/components/shared/Page";
 import { currentUser } from "@clerk/nextjs/server";
-import { LogOut } from "lucide-react";
+import { EmptyState } from "@/components/shared/EmptyState";
+import { SectionHeader } from "@/components/shared/SectionHeader";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { LogOut, Settings as SettingsIcon } from "lucide-react";
 import {
   getHardcoverConnectionStatus,
   isHardcoverOwner,
@@ -21,12 +25,31 @@ function first(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
 
+function SettingsHeader() {
+  return (
+    <header className="mb-6 flex items-end justify-between gap-4 border-b border-foreground/20 pb-4">
+      <div>
+        <p className="eyebrow text-muted-foreground">The House</p>
+        <h1 className="display-xl mt-2 text-4xl text-foreground sm:text-5xl">
+          Settings
+        </h1>
+      </div>
+      <span className="mono-label hidden pb-1 text-[10px] text-muted-foreground sm:block">
+        Account &amp; connections
+      </span>
+    </header>
+  );
+}
+
 function StatusBanner({ result, reason }: { result?: string; reason?: string }) {
   if (!result) {
     return null;
   }
 
-  const messages: Record<string, { tone: "success" | "error" | "info"; text: string }> = {
+  const messages: Record<
+    string,
+    { tone: "success" | "error" | "info"; text: string }
+  > = {
     connected: {
       tone: "success",
       text: "Hardcover connected. The site will now use OAuth tokens.",
@@ -63,35 +86,71 @@ function StatusBanner({ result, reason }: { result?: string; reason?: string }) 
   }
 
   const toneClasses = {
-    success: "border-green-200 bg-green-50 text-green-900",
-    error: "border-red-200 bg-red-50 text-red-900",
-    info: "border-blue-200 bg-blue-50 text-blue-900",
+    success: "border-l-emerald-800/70 bg-emerald-800/5",
+    error: "border-l-stamp bg-stamp/5",
+    info: "border-l-highlight bg-highlight/10",
   }[message.tone];
 
   return (
-    <div className={`mb-6 rounded-lg border px-4 py-3 text-sm ${toneClasses}`}>
-      <p className="font-medium">{message.text}</p>
-      {reason ? <p className="mt-1 break-words opacity-80">{reason}</p> : null}
+    <div
+      role="status"
+      className={cn(
+        "mb-8 flex items-start gap-3 border border-foreground/20 border-l-4 px-4 py-3",
+        toneClasses
+      )}
+    >
+      <div>
+        <p className="mono-label text-[9px] text-muted-foreground">Hardcover</p>
+        <p className="mt-1 text-sm font-medium text-foreground">
+          {message.text}
+        </p>
+        {reason ? (
+          <p className="mt-1 break-words font-mono text-[11px] text-muted-foreground">
+            {reason}
+          </p>
+        ) : null}
+      </div>
     </div>
   );
 }
 
-function PreferencesSection() {
+function PreferencesSection({
+  name,
+  email,
+  image,
+}: {
+  name: string;
+  email?: string | null;
+  image?: string | null;
+}) {
   return (
-    <section className="mb-6 max-w-3xl rounded-xl border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-6">
-      <h2 className="text-lg font-semibold">Account</h2>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Manage your session on this device.
-      </p>
-      <div className="mt-4 flex flex-wrap items-center gap-3">
+    <section className="max-w-3xl">
+      <SectionHeader index="01" title="Account" />
+      <div className="flex flex-wrap items-center gap-4">
+        <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden border border-foreground/20 bg-muted">
+          {image ? (
+            <img src={image} alt="" className="size-full object-cover" />
+          ) : (
+            <span className="font-display text-lg font-extrabold text-muted-foreground">
+              {name.trim().charAt(0).toUpperCase() || "?"}
+            </span>
+          )}
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="font-display text-base font-bold text-foreground">
+            {name}
+          </p>
+          {email ? (
+            <p className="mono-label mt-1 truncate text-[10px] text-muted-foreground">
+              {email}
+            </p>
+          ) : null}
+        </div>
         <SignOutButton>
-          <button
-            type="button"
-            className="flex min-h-11 items-center gap-2 rounded-md border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
+          <Button variant="outline" className="min-h-11">
             <LogOut className="size-4" aria-hidden />
             Sign out
-          </button>
+          </Button>
         </SignOutButton>
       </div>
     </section>
@@ -100,43 +159,63 @@ function PreferencesSection() {
 
 function SetupInstructions() {
   return (
-    <div className="mt-6 rounded-lg border border-gray-200 bg-gray-50 p-5 text-sm text-gray-700">
-      <h3 className="mb-3 text-base font-semibold text-gray-900">
+    <div className="mt-6 border border-dashed border-foreground/25 bg-muted/30 p-5">
+      <h3 className="display-md text-sm text-foreground">
         Register the Hardcover app
       </h3>
-      <ol className="list-decimal space-y-2 pl-5">
-        <li>
-          Create a{" "}
-          <a
-            className="text-primary underline"
-            href="https://hardcover.app/account/developer-apps/new"
-            target="_blank"
-            rel="noreferrer"
-          >
-            new developer app
-          </a>{" "}
-          and choose <strong>Web app (server-side)</strong>.
-        </li>
-        <li>
-          Add the redirect URI that matches{" "}
-          <code className="rounded bg-white px-1 py-0.5">
-            {process.env.HARDCOVER_REDIRECT_URI ||
-              "https://your-domain/api/hardcover/callback"}
-          </code>
-          . It must match exactly.
-        </li>
-        <li>
-          Allow the <code className="rounded bg-white px-1 py-0.5">read:catalog</code>{" "}
-          scope. Leave Device Authorization Grant off.
-        </li>
-        <li>
-          Set <code className="rounded bg-white px-1 py-0.5">HARDCOVER_CLIENT_ID</code>,{" "}
-          <code className="rounded bg-white px-1 py-0.5">HARDCOVER_CLIENT_SECRET</code>
-          , and{" "}
-          <code className="rounded bg-white px-1 py-0.5">HARDCOVER_REDIRECT_URI</code>{" "}
-          in the deployment environment.
-        </li>
-        <li>Reload this page and connect.</li>
+      <ol className="mt-4 space-y-3">
+        {[
+          <>
+            Create a{" "}
+            <a
+              className="underline underline-offset-4 hover:text-stamp"
+              href="https://hardcover.app/account/developer-apps/new"
+              target="_blank"
+              rel="noreferrer"
+            >
+              new developer app
+            </a>{" "}
+            and choose <strong>Web app (server-side)</strong>.
+          </>,
+          <>
+            Add the redirect URI that matches{" "}
+            <code className="bg-card px-1 py-0.5 font-mono text-[11px]">
+              {process.env.HARDCOVER_REDIRECT_URI ||
+                "https://your-domain/api/hardcover/callback"}
+            </code>
+            . It must match exactly.
+          </>,
+          <>
+            Allow the{" "}
+            <code className="bg-card px-1 py-0.5 font-mono text-[11px]">
+              read:catalog
+            </code>{" "}
+            scope. Leave Device Authorization Grant off.
+          </>,
+          <>
+            Set{" "}
+            <code className="bg-card px-1 py-0.5 font-mono text-[11px]">
+              HARDCOVER_CLIENT_ID
+            </code>
+            ,{" "}
+            <code className="bg-card px-1 py-0.5 font-mono text-[11px]">
+              HARDCOVER_CLIENT_SECRET
+            </code>
+            , and{" "}
+            <code className="bg-card px-1 py-0.5 font-mono text-[11px]">
+              HARDCOVER_REDIRECT_URI
+            </code>{" "}
+            in the deployment environment.
+          </>,
+          <>Reload this page and connect.</>,
+        ].map((step, index) => (
+          <li key={index} className="flex gap-3 text-sm text-foreground/85">
+            <span className="mono-label w-5 shrink-0 pt-0.5 text-[9px] text-muted-foreground">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className="leading-relaxed">{step}</span>
+          </li>
+        ))}
       </ol>
     </div>
   );
@@ -148,18 +227,31 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
   if (!user || !user.id) {
     return (
       <PageShell>
-        <h1 className="mb-6 text-2xl font-bold">Settings</h1>
-        <p className="text-lg">Sign in to manage settings.</p>
+        <SettingsHeader />
+        <EmptyState
+          icon={SettingsIcon}
+          title="Settings are for members"
+          description="Sign in to manage your account and connections."
+          className="min-h-[40vh] justify-center"
+        />
       </PageShell>
     );
   }
 
+  const displayName =
+    user.fullName || user.username || user.firstName || "Reader";
+  const email = user.primaryEmailAddress?.emailAddress;
+
   if (!isHardcoverOwner(user.id)) {
     return (
       <PageShell>
-        <h1 className="mb-6 text-2xl font-bold">Settings</h1>
-        <PreferencesSection />
-        <p className="text-lg">
+        <SettingsHeader />
+        <PreferencesSection
+          name={displayName}
+          email={email}
+          image={user.imageUrl}
+        />
+        <p className="mt-8 max-w-2xl border-l-4 border-l-foreground/20 bg-card px-4 py-3 text-sm text-muted-foreground">
           The Hardcover connection is managed by the site owner.
         </p>
       </PageShell>
@@ -170,71 +262,91 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
   const result = first(searchParams.hardcover);
   const reason = first(searchParams.reason);
   const expiresAt = status.expiresAt
-    ? new Date(status.expiresAt).toLocaleString()
+    ? new Date(status.expiresAt).toUTCString()
     : null;
 
   return (
-    <PageShell className="pb-16">
-      <h1 className="mb-6 text-2xl font-bold">Settings</h1>
+    <PageShell>
+      <SettingsHeader />
       <StatusBanner result={result} reason={reason} />
-      <PreferencesSection />
 
-      <section className="max-w-3xl rounded-xl border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h2 className="text-lg font-semibold">Hardcover</h2>
-            <p className="mt-1 text-sm text-gray-600">
-              Used for book search, trending books, and book details.
-            </p>
-          </div>
+      <PreferencesSection
+        name={displayName}
+        email={email}
+        image={user.imageUrl}
+      />
 
-          <span
-            className={`rounded-full px-3 py-1 text-xs font-semibold ${
-              status.connected
-                ? "bg-green-100 text-green-800"
+      <section className="mt-10 max-w-3xl">
+        <SectionHeader
+          index="02"
+          title="Hardcover"
+          action={
+            <span
+              className={cn(
+                "mono-label border px-2 py-1 text-[8px]",
+                status.connected
+                  ? "border-emerald-800/40 bg-emerald-800/10 text-emerald-900"
+                  : status.configured
+                  ? "border-amber-600/40 bg-amber-500/15 text-amber-900"
+                  : "border-foreground/25 bg-muted text-muted-foreground"
+              )}
+            >
+              {status.connected
+                ? "Connected"
                 : status.configured
-                ? "bg-amber-100 text-amber-800"
-                : "bg-gray-100 text-gray-700"
-            }`}
-          >
-            {status.connected
-              ? "OAuth connected"
-              : status.configured
-              ? "Not connected"
-              : "Not configured"}
-          </span>
-        </div>
+                ? "Not connected"
+                : "Not configured"}
+            </span>
+          }
+        />
+
+        <p className="max-w-xl text-sm text-muted-foreground">
+          Used for book search, trending books, and book details.
+        </p>
 
         {status.error ? (
-          <p className="mt-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
+          <p className="mt-4 border border-stamp/40 border-l-4 border-l-stamp bg-stamp/5 px-3 py-2 text-sm text-foreground">
             {status.error}
           </p>
         ) : null}
 
         {status.configured ? (
-          <div className="mt-4 space-y-2 text-sm text-gray-700">
-            <p>
-              Scope:{" "}
-              <code className="rounded bg-gray-100 px-1 py-0.5">
+          <dl className="mt-5 border-t border-foreground/20">
+            <div className="flex flex-col gap-1 border-b border-foreground/12 py-3 sm:flex-row sm:items-baseline sm:gap-6">
+              <dt className="mono-label w-36 shrink-0 text-[9px] text-muted-foreground">
+                Scope
+              </dt>
+              <dd className="font-mono text-[11px] text-foreground">
                 {status.scope || "read:catalog"}
-              </code>
-            </p>
+              </dd>
+            </div>
             {expiresAt ? (
-              <p>
-                Access token expires: <strong>{expiresAt}</strong>. It refreshes
-                automatically.
-              </p>
+              <div className="flex flex-col gap-1 border-b border-foreground/12 py-3 sm:flex-row sm:items-baseline sm:gap-6">
+                <dt className="mono-label w-36 shrink-0 text-[9px] text-muted-foreground">
+                  Token expires
+                </dt>
+                <dd className="font-mono text-[11px] text-foreground">
+                  {expiresAt}{" "}
+                  <span className="text-muted-foreground">
+                    — refreshes automatically
+                  </span>
+                </dd>
+              </div>
             ) : null}
             {!status.connected && status.patFallback ? (
-              <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-amber-900">
-                The site is currently falling back to the{" "}
-                <code className="rounded bg-white px-1 py-0.5">HARDCOVER_TOKEN</code>{" "}
-                personal access token. Connecting OAuth will take precedence.
-              </p>
+              <div className="border-b border-foreground/12 py-3">
+                <p className="border border-amber-600/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-900">
+                  The site is currently falling back to the{" "}
+                  <code className="bg-card px-1 py-0.5 font-mono text-[11px]">
+                    HARDCOVER_TOKEN
+                  </code>{" "}
+                  personal access token. Connecting OAuth will take precedence.
+                </p>
+              </div>
             ) : null}
-          </div>
+          </dl>
         ) : (
-          <p className="mt-4 text-sm text-gray-700">
+          <p className="mt-4 text-sm text-muted-foreground">
             Add the OAuth environment variables below to enable the connect
             button.
           </p>
@@ -244,7 +356,7 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
           {status.configured ? (
             <Link
               href="/api/hardcover/connect"
-              className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90"
+              className={buttonVariants({ className: "min-h-11" })}
             >
               {status.connected ? "Reconnect Hardcover" : "Connect Hardcover"}
             </Link>
@@ -252,12 +364,9 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
 
           {status.connected ? (
             <form action="/api/hardcover/disconnect" method="post">
-              <button
-                type="submit"
-                className="rounded-md border border-red-300 px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50"
-              >
+              <Button variant="outline" type="submit" className="min-h-11">
                 Disconnect
-              </button>
+              </Button>
             </form>
           ) : null}
         </div>
@@ -265,24 +374,25 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
         {!status.configured ? <SetupInstructions /> : null}
       </section>
 
-      <section className="mt-6 max-w-3xl rounded-xl border border-gray-200 bg-white p-6 text-sm text-gray-700 shadow-sm">
-        <h2 className="text-lg font-semibold text-gray-900">How tokens work</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5">
-          <li>Access tokens last one week and are refreshed automatically.</li>
-          <li>
-            Refresh tokens rotate on every use. The newest pair is stored in the
-            database, and a lock prevents two server instances from spending the
-            same refresh token.
-          </li>
-          <li>
-            Disconnecting revokes the tokens at Hardcover and removes the local
-            copy. You can also revoke access from Hardcover&apos;s Authorized
-            Apps page.
-          </li>
-          <li>
-            <code className="rounded bg-gray-100 px-1 py-0.5">HARDCOVER_TOKEN</code>{" "}
-            remains as a fallback until an OAuth connection is made.
-          </li>
+      <section className="mt-10 max-w-3xl">
+        <SectionHeader index="03" title="How tokens work" />
+        <ul className="border-t border-foreground/20">
+          {[
+            "Access tokens last one week and are refreshed automatically.",
+            "Refresh tokens rotate on every use. The newest pair is stored in the database, and a lock prevents two server instances from spending the same refresh token.",
+            "Disconnecting revokes the tokens at Hardcover and removes the local copy. You can also revoke access from Hardcover's Authorized Apps page.",
+            "HARDCOVER_TOKEN remains as a fallback until an OAuth connection is made.",
+          ].map((item, index) => (
+            <li
+              key={index}
+              className="flex gap-3 border-b border-foreground/12 py-3 text-sm text-foreground/85"
+            >
+              <span className="mono-label w-5 shrink-0 pt-0.5 text-[9px] text-muted-foreground">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="leading-relaxed">{item}</span>
+            </li>
+          ))}
         </ul>
       </section>
     </PageShell>

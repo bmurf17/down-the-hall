@@ -10,9 +10,7 @@ export default async function Page({ params }: { params: { userId: string } }) {
 
   return (
     <PageShell>
-      <div className="rounded-xl bg-card p-3 animate-fade-in-grow">
-        <ActivityLog activityLog={userActivityLog} />
-      </div>
+      <ActivityLog activityLog={userActivityLog} />
     </PageShell>
   );
 }
