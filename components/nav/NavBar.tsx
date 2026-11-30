@@ -20,7 +20,6 @@ import {
 import { BurgerMenuIcon } from "../icons/BurgerMenuIcon";
 import { GoalsIcon } from "../icons/GoalsIcon";
 import { PersonIcon } from "@radix-ui/react-icons";
-import { ThemeToggle } from "../theme/ThemeToggle";
 
 type NavItem = {
   href: string;
@@ -69,25 +68,27 @@ export default function NavBar() {
   return (
     <>
       <header className="sticky top-0 z-30 w-full">
-        <div className="bg-navbar/90 backdrop-blur text-white px-4 sm:px-8 lg:px-16 py-4 mb-4 flex gap-4 justify-between items-center">
-          <div className="flex gap-4 hover:cursor-pointer items-center">
+        <div className="flex items-center justify-between gap-4 border-b border-foreground/20 bg-navbar px-4 py-3.5 text-navbar-foreground sm:px-6 lg:px-16">
+          <div className="flex items-center gap-3 sm:gap-4">
             <button
               type="button"
               aria-label="Open navigation menu"
-              className="hidden lg:block"
+              className="hidden min-h-11 min-w-11 items-center justify-center rounded-sm text-navbar-foreground/80 transition-colors hover:bg-white/10 hover:text-navbar-foreground lg:flex"
               onClick={() => {
                 setMenuOpen(true);
               }}
             >
-              <BurgerMenuIcon color="white" size={24} />
+              <BurgerMenuIcon color="currentColor" size={22} />
             </button>
-            <Link href="/" className="font-serif text-lg font-semibold">
+            <Link
+              href="/"
+              className="wordmark text-base text-navbar-foreground sm:text-lg"
+            >
               Down The Hall
             </Link>
           </div>
 
-          <div className="flex items-center gap-2 text-white sm:gap-4">
-            <ThemeToggle className="text-white/80 hover:bg-white/10 hover:text-white" />
+          <div className="flex items-center gap-1 text-navbar-foreground sm:gap-2">
             <SignedIn>
               <NavSearchModal />
               <UserButton
@@ -101,7 +102,14 @@ export default function NavBar() {
               />
             </SignedIn>
             <SignedOut>
-              <SignInButton />
+              <SignInButton>
+                <button
+                  type="button"
+                  className="min-h-11 rounded-sm border border-navbar-foreground/50 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-navbar-foreground transition-colors hover:bg-navbar-foreground hover:text-navbar"
+                >
+                  Sign in
+                </button>
+              </SignInButton>
             </SignedOut>
           </div>
         </div>
@@ -111,9 +119,9 @@ export default function NavBar() {
       <SignedIn>
         <nav
           aria-label="Primary"
-          className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 backdrop-blur pb-[env(safe-area-inset-bottom)] lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-foreground/20 bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
         >
-          <ul className="grid grid-cols-6">
+          <ul className="grid grid-cols-6 gap-1 p-1">
             {TAB_ITEMS.map(({ href, label, icon: Icon }) => {
               const active = isActive(href, pathname);
               return (
@@ -122,13 +130,13 @@ export default function NavBar() {
                     href={href}
                     aria-current={active ? "page" : undefined}
                     className={clsx(
-                      "flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium transition-colors",
+                      "flex min-h-14 flex-col items-center justify-center gap-1 rounded-sm px-0.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em] transition-colors",
                       active
-                        ? "text-primary"
-                        : "text-muted-foreground hover:text-foreground"
+                        ? "bg-foreground text-background"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
                     )}
                   >
-                    <Icon className="h-6 w-6" />
+                    <Icon className="h-5 w-5" />
                     {label}
                   </Link>
                 </li>
@@ -140,16 +148,16 @@ export default function NavBar() {
                 aria-haspopup="dialog"
                 aria-expanded={moreOpen}
                 className={clsx(
-                  "flex min-h-14 w-full flex-col items-center justify-center gap-0.5 text-xs font-medium transition-colors",
+                  "flex min-h-14 w-full flex-col items-center justify-center gap-1 rounded-sm px-0.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em] transition-colors",
                   moreActive
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
                 onClick={() => {
                   setMoreOpen(true);
                 }}
               >
-                <MoreHorizontal className="h-6 w-6" />
+                <MoreHorizontal className="h-5 w-5" />
                 More
               </button>
             </li>
@@ -174,17 +182,15 @@ export default function NavBar() {
               leaveFrom="translate-y-0"
               leaveTo="translate-y-full"
             >
-              <div className="fixed inset-x-0 bottom-0 rounded-t-2xl border-t border-border bg-background px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-                <div className="flex items-center justify-between px-3 pb-2">
-                  <span className="font-serif text-lg font-bold text-primary">
-                    More
-                  </span>
+              <div className="fixed inset-x-0 bottom-0 rounded-t-md border-t-2 border-foreground bg-background px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+                <div className="flex items-center justify-between px-3 pb-3">
+                  <span className="eyebrow text-foreground">More</span>
                   <button
                     type="button"
-                    className="flex h-11 items-center gap-1.5 rounded-md px-3 text-base font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                    className="flex min-h-11 items-center gap-1.5 rounded-sm px-3 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                     onClick={closeMore}
                   >
-                    <X className="h-5 w-5" aria-hidden="true" />
+                    <X className="h-4 w-4" aria-hidden="true" />
                     Close
                   </button>
                 </div>
@@ -198,13 +204,13 @@ export default function NavBar() {
                         aria-current={active ? "page" : undefined}
                         onClick={closeMore}
                         className={clsx(
-                          "flex min-h-12 items-center gap-3 rounded-md px-3 py-2 text-lg font-medium transition-colors",
+                          "flex min-h-12 items-center gap-3 rounded-sm px-3 py-2 font-mono text-xs uppercase tracking-[0.12em] transition-colors",
                           active
-                            ? "bg-muted text-primary"
+                            ? "bg-foreground text-background"
                             : "text-muted-foreground hover:bg-muted hover:text-foreground"
                         )}
                       >
-                        <Icon className="h-5 w-5" />
+                        <Icon className="h-4 w-4" />
                         {label}
                       </Link>
                     );
@@ -235,21 +241,26 @@ export default function NavBar() {
             leaveFrom="translate-x-0"
             leaveTo="-translate-x-full"
           >
-            <div className="relative z-10 flex h-full w-64 flex-col border-r border-border bg-background">
+            <div className="relative z-10 flex h-full w-64 flex-col border-r-2 border-foreground bg-background">
               <button
                 type="button"
-                className="absolute right-2 top-2 flex h-11 items-center gap-1.5 rounded-md px-3 text-base font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="absolute right-2 top-2 flex h-11 items-center gap-1.5 rounded-sm px-3 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 onClick={closeMenu}
               >
-                <X className="h-5 w-5" aria-hidden="true" />
+                <X className="h-4 w-4" aria-hidden="true" />
                 Close
               </button>
-              <div className="py-4 px-6 font-serif text-lg font-bold text-primary">
-                Down The Hall
+              <div className="border-b border-foreground/15 px-5 py-5">
+                <span className="wordmark block text-base text-foreground">
+                  Down The Hall
+                </span>
+                <span className="eyebrow mt-2 block text-muted-foreground">
+                  A Reading Log
+                </span>
               </div>
-              <div className="overflow-y-auto flex-1">
+              <div className="flex-1 overflow-y-auto">
                 <SignedIn>
-                  <div className="flex flex-col space-y-1 px-4">
+                  <div className="flex flex-col gap-1 p-4">
                     {DRAWER_ITEMS.map(({ href, label, icon: Icon }) => {
                       const active = isActive(href, pathname);
                       return (
@@ -259,13 +270,13 @@ export default function NavBar() {
                           aria-current={active ? "page" : undefined}
                           onClick={closeMenu}
                           className={clsx(
-                            "flex items-center gap-3 rounded-md px-3 py-2 text-lg font-medium transition-colors",
+                            "flex min-h-11 items-center gap-3 rounded-sm px-3 py-2 font-mono text-xs uppercase tracking-[0.12em] transition-colors",
                             active
-                              ? "bg-muted text-primary"
+                              ? "bg-foreground text-background"
                               : "text-muted-foreground hover:bg-muted hover:text-foreground"
                           )}
                         >
-                          <Icon className="h-5 w-5" />
+                          <Icon className="h-4 w-4" />
                           {label}
                         </Link>
                       );
@@ -273,16 +284,16 @@ export default function NavBar() {
                   </div>
                 </SignedIn>
                 <SignedOut>
-                  <div className="flex flex-col space-y-1 px-4">
-                    <p>Sign in to start tracking your book</p>
+                  <div className="flex flex-col gap-3 p-4">
+                    <p className="text-sm text-muted-foreground">
+                      Sign in to start tracking your books.
+                    </p>
                     <SignInButton>
                       <button
-                        className={clsx(
-                          "bg-primary flex items-center justify-center p-2 rounded-lg  text-lg/6 gap-2 text-white hover:bg-green-500",
-                          "focus:outline-none data-[focus]:outline-2 data-[focus]:-outline-offset-2 data-[focus]:outline-white/25"
-                        )}
+                        type="button"
+                        className="flex min-h-11 items-center justify-center rounded-sm border border-foreground bg-foreground px-4 text-[10px] font-bold uppercase tracking-[0.14em] text-background shadow-hard-sm transition-[transform,box-shadow] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
                       >
-                        Sign In
+                        Sign in
                       </button>
                     </SignInButton>
                   </div>

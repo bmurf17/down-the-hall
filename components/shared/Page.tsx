@@ -10,7 +10,7 @@ export default function Page({
   return (
     <div
       data-page-shell
-      className={cn("mx-4 sm:mx-8 lg:mx-16", className)}
+      className={cn("mx-4 pt-5 sm:mx-8 sm:pt-6 lg:mx-16 lg:pt-10", className)}
     >
       {children}
     </div>

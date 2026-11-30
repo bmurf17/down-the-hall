@@ -76,7 +76,7 @@ export function NavSearchModal() {
     <>
       <button
         onClick={openModal}
-        className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md p-2 text-white transition-colors hover:bg-white/10"
+        className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-sm px-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-navbar-foreground/85 transition-colors hover:bg-white/10 hover:text-navbar-foreground"
       >
         <SearchIcon className="h-5 w-5" />
         <span className="hidden md:inline">Search</span>

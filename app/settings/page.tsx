@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { SignOutButton } from "@clerk/nextjs";
 import PageShell from "@/components/shared/Page";
-import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { currentUser } from "@clerk/nextjs/server";
 import { LogOut } from "lucide-react";
 import {
@@ -80,15 +79,11 @@ function StatusBanner({ result, reason }: { result?: string; reason?: string }) 
 function PreferencesSection() {
   return (
     <section className="mb-6 max-w-3xl rounded-xl border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-6">
-      <h2 className="text-lg font-semibold">Preferences</h2>
+      <h2 className="text-lg font-semibold">Account</h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Choose how Down The Hall looks on this device.
+        Manage your session on this device.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <ThemeToggle
-          showLabel
-          className="border border-border bg-background text-foreground hover:bg-accent"
-        />
         <SignOutButton>
           <button
             type="button"
