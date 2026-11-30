@@ -24,7 +24,7 @@ export function BookCoverGrid({ books }: Props) {
               className="w-full shadow-[0_10px_18px_-10px_rgba(30,20,10,0.6)] ring-1 ring-black/10"
             />
             <div className="mt-2 min-w-0">
-              <p className="line-clamp-2 font-serif text-sm font-semibold leading-tight">
+              <p className="line-clamp-2 font-display text-sm font-bold leading-tight">
                 {bookObject?.title}
               </p>
               {book.author?.name ? (

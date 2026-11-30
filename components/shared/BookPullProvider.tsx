@@ -244,7 +244,7 @@ export default function BookPullProvider({ children }: { children: ReactNode }) 
                     ) : (
                       <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center">
                         <span
-                          className="font-serif text-2xl font-semibold leading-tight"
+                          className="display-md text-xl leading-tight"
                           style={{ color: active.palette.ink }}
                         >
                           {active.title}
@@ -283,7 +283,7 @@ export default function BookPullProvider({ children }: { children: ReactNode }) 
                       style={{ backgroundColor: active.palette.foil }}
                     />
                     <span
-                      className="max-h-full overflow-hidden whitespace-nowrap px-1 py-5 font-serif text-[10px] font-semibold uppercase tracking-[0.1em] [writing-mode:vertical-rl] rotate-180"
+                      className="max-h-full overflow-hidden whitespace-nowrap px-1 py-5 font-display text-[10px] font-bold uppercase tracking-[0.1em] [writing-mode:vertical-rl] rotate-180"
                       style={{ color: active.palette.ink }}
                     >
                       {active.title}
