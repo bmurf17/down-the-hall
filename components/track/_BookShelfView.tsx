@@ -36,14 +36,14 @@ export default function BookShelfView({ book }: Props) {
         <div className="pointer-events-none absolute inset-x-1 -bottom-1 h-2 rounded-full bg-black/20 blur-sm" />
       </div>
 
-      <div className="relative -mx-1 mt-1 h-2 rounded-sm bg-gradient-to-b from-[#a87a50] to-[#6f4a2e] shadow-[0_3px_5px_rgba(40,25,12,0.35)]" />
+      <div className="relative -mx-1 mt-1 h-2 rounded-sm bg-gradient-to-b from-[#c19663] via-[#a87a50] to-[#6f4a2e] shadow-[0_3px_5px_rgba(40,25,12,0.35)]" />
 
       <div className="mt-2 min-w-0 text-center">
-        <p className="line-clamp-2 font-serif text-xs font-semibold leading-tight">
+        <p className="line-clamp-2 font-display text-[11px] font-bold leading-tight">
           {bookObject?.title}
         </p>
         {author?.name ? (
-          <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
+          <p className="mt-1 truncate font-mono text-[8px] uppercase tracking-[0.08em] text-muted-foreground">
             {author.name}
           </p>
         ) : null}

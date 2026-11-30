@@ -2,6 +2,7 @@
 import type { UserActivityLogList } from "@/types/apiResponse/UseLogResponse";
 import type { Book } from "@/types/book";
 import { Tab, TabGroup, TabList, TabPanel, TabPanels } from "@headlessui/react";
+import Link from "next/link";
 import TrendingDisplay from "./_TrendingDisplay";
 import UserLog from "./_UserLog";
 
@@ -11,6 +12,8 @@ import { userGridResponse } from "@/types/apiResponse/usersgridResponse";
 import { SelectGoal } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 import { Card } from "../ui/card";
+import { Button } from "../ui/button";
+import { SectionHeader } from "../shared/SectionHeader";
 
 interface Props {
   books: Book[];
@@ -29,44 +32,58 @@ export default function CentralDisplay({
 }: Props) {
   const TABS = ["Trending", "Your Feed"] as const;
   return (
-    <div className="w-full py-3 sm:py-0">
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
-          <div className="order-1 min-w-0 lg:order-none">
+    <div className="w-full">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-start lg:gap-8">
+        <div className="contents lg:sticky lg:top-24 lg:flex lg:min-w-0 lg:flex-col lg:gap-8 lg:self-start">
+          <section className="order-1 min-w-0 lg:order-none">
+            <SectionHeader index="01" title="Currently Reading" />
             {currentlyReading ? (
               <CurrentlyReadingCard userData={currentlyReading} />
             ) : (
-              <Card className="p-4 text-center text-sm text-muted-foreground">
-                No book currently being read
+              <Card className="flex flex-col items-start gap-3 border-foreground/20 p-5">
+                <p className="eyebrow text-muted-foreground">On the nightstand</p>
+                <p className="font-display text-lg font-bold uppercase leading-tight">
+                  No book currently being read
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Pick something up and it will wait for you here.
+                </p>
+                <Button asChild variant="outline" className="mt-1">
+                  <Link href="/find">Find a book</Link>
+                </Button>
               </Card>
             )}
-          </div>
+          </section>
 
-          <Card className="order-3 min-w-0 p-4 lg:order-none">
-            <h2 className="mb-3 text-lg font-semibold">Goals</h2>
-            <ProgressTracker
-              goal={
-                goals.find((goal) => goal.goalYear === new Date().getFullYear())
-                  ?.bookCount ?? 0
-              }
-              completed={completedBooksLength ?? 0}
-            />
-          </Card>
+          <section className="order-3 min-w-0 lg:order-none">
+            <SectionHeader index="03" title="Goals" />
+            <Card className="border-foreground/20 p-4 sm:p-5">
+              <ProgressTracker
+                goal={
+                  goals.find(
+                    (goal) => goal.goalYear === new Date().getFullYear()
+                  )?.bookCount ?? 0
+                }
+                completed={completedBooksLength ?? 0}
+              />
+            </Card>
+          </section>
         </div>
 
         <div className="order-2 min-w-0 lg:order-none lg:col-span-2">
+          <SectionHeader index="02" title="The Feed" />
           <TabGroup>
-            <TabList className="flex gap-1 rounded-xl bg-card p-1">
+            <TabList className="flex gap-6 border-b border-foreground/20">
               {TABS.map((name) => (
                 <Tab
                   key={name}
                   className={({ selected }) =>
                     cn(
-                      "min-h-11 flex-1 rounded-lg px-3 text-sm font-medium transition-colors",
-                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "relative -mb-px flex min-h-11 items-center border-b-2 pb-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors",
+                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                       selected
-                        ? "bg-background text-foreground shadow-sm"
-                        : "text-muted-foreground hover:text-foreground"
+                        ? "border-foreground text-foreground"
+                        : "border-transparent text-muted-foreground hover:text-foreground"
                     )
                   }
                 >
@@ -75,17 +92,13 @@ export default function CentralDisplay({
               ))}
             </TabList>
 
-            <TabPanels className="mt-2">
-              <TabPanel className="rounded-xl bg-card p-3 motion-safe:animate-fade-in-grow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <div className="lg:max-h-[calc(100dvh-14rem)] lg:overflow-y-auto">
-                  <TrendingDisplay books={books} />
-                </div>
+            <TabPanels>
+              <TabPanel className="pt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <TrendingDisplay books={books} />
               </TabPanel>
 
-              <TabPanel className="rounded-xl bg-card p-3 motion-safe:animate-fade-in-grow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <div className="lg:max-h-[calc(100dvh-14rem)] lg:overflow-y-auto">
-                  <UserLog userActivityLog={userActivityLog} />
-                </div>
+              <TabPanel className="pt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <UserLog userActivityLog={userActivityLog} />
               </TabPanel>
             </TabPanels>
           </TabGroup>

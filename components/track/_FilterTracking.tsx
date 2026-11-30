@@ -22,10 +22,10 @@ interface Props {
 export default function FilterTrack({ options, selected, setSelected }: Props) {
   return (
     <Listbox value={selected} onChange={setSelected}>
-      <div className="relative z-10 mt-1">
-        <ListboxButton className="relative flex min-h-11 w-full cursor-default items-center rounded-lg border border-border bg-card py-2 text-foreground pl-3 pr-10 text-left shadow-md hover:cursor-pointer focus:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
+      <div className="relative z-10">
+        <ListboxButton className="relative flex min-h-11 w-full cursor-default items-center justify-between gap-2 rounded-sm border border-foreground/25 bg-card py-2 pl-3 pr-2 text-left font-mono text-[10px] uppercase tracking-[0.12em] text-foreground shadow-hard-sm transition-[transform,box-shadow] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-x-[1px] active:translate-y-[1px] active:shadow-none">
           <span className="block truncate">{selected.name}</span>
-          <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
+          <span className="pointer-events-none flex shrink-0 items-center text-foreground/70">
             <ChevronDownIcon />
           </span>
         </ListboxButton>
@@ -35,13 +35,13 @@ export default function FilterTrack({ options, selected, setSelected }: Props) {
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <ListboxOptions className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-popover py-1 text-base text-popover-foreground shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm min-w-24">
+          <ListboxOptions className="absolute z-50 mt-1 max-h-60 w-full min-w-32 overflow-auto rounded-sm border border-foreground/20 bg-popover py-1 text-popover-foreground shadow-hard-sm focus:outline-none">
             {options.map((option, optionIdx) => (
               <ListboxOption
                 key={optionIdx}
                 className={({ active }) =>
-                  `relative flex min-h-11 cursor-default select-none items-center py-2 pl-10 pr-4 min-w-8 ${
-                    active ? "bg-accent text-accent-foreground" : "text-foreground"
+                  `relative flex min-h-11 cursor-default select-none items-center py-2 pl-9 pr-4 font-mono text-[10px] uppercase tracking-[0.12em] ${
+                    active ? "bg-muted text-foreground" : "text-foreground"
                   }`
                 }
                 value={option}
@@ -50,13 +50,13 @@ export default function FilterTrack({ options, selected, setSelected }: Props) {
                   <>
                     <span
                       className={`block truncate ${
-                        selected ? "font-medium" : "font-normal"
+                        selected ? "font-bold" : "font-normal"
                       }`}
                     >
                       {option.name}
                     </span>
                     {selected ? (
-                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-primary">
+                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-foreground">
                         <CheckIcon />
                       </span>
                     ) : null}

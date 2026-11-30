@@ -47,9 +47,13 @@ export default function CardCarousel({ userData, onSlideChange }: Props) {
         <CarouselContent>
           {books.map((book) => (
             <CarouselItem key={book.id} className="flex basis-full justify-center">
-              <figure className="flex flex-col items-center gap-2">
-                <BookCover src={book.image} alt={book.title} className="h-56 sm:h-72" />
-                <figcaption className="line-clamp-2 max-w-64 text-center text-sm font-medium">
+              <figure className="flex flex-col items-center gap-3">
+                <BookCover
+                  src={book.image}
+                  alt={book.title}
+                  className="h-56 sm:h-72"
+                />
+                <figcaption className="line-clamp-2 max-w-64 text-center font-display text-sm font-bold leading-snug tracking-tight">
                   {book.title}
                 </figcaption>
               </figure>
@@ -63,7 +67,7 @@ export default function CardCarousel({ userData, onSlideChange }: Props) {
           <Button variant="ghost" size="icon" className="size-11" aria-label="Previous book" onClick={() => api?.scrollPrev()}>
             <ChevronLeft className="size-5" />
           </Button>
-          <span className="min-w-12 text-center text-xs tabular-nums text-muted-foreground" aria-live="polite">
+          <span className="min-w-12 text-center font-mono text-[11px] tracking-[0.14em] text-muted-foreground" aria-live="polite">
             {current + 1} / {books.length}
           </span>
           <Button variant="ghost" size="icon" className="size-11" aria-label="Next book" onClick={() => api?.scrollNext()}>

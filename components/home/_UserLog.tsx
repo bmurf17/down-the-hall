@@ -1,6 +1,5 @@
 import { SignedIn, SignedOut, SignInButton } from "@clerk/nextjs";
 import { UserActivityLogList } from "@/types/apiResponse/UseLogResponse";
-import clsx from "clsx";
 import ActivityLog from "../shared/ActivityLog";
 import { Button } from "../ui/button";
 
@@ -16,14 +15,18 @@ export default function UserLog({ userActivityLog }: Props) {
       </SignedIn>
 
       <SignedOut>
-        <div className="flex flex-col items-center gap-3 py-8 text-center">
+        <div className="flex flex-col items-start gap-3 border border-foreground/15 bg-card p-5">
+          <p className="eyebrow text-[9px] text-muted-foreground">
+            Your Feed
+          </p>
+          <p className="font-display text-lg font-bold uppercase leading-tight">
+            Sign in to keep your reading log
+          </p>
           <p className="text-sm text-muted-foreground">
-            Sign in to start tracking your books
+            Finished books, ratings, and notes will show up here.
           </p>
           <SignInButton>
-            <Button className="min-h-11 w-full sm:w-auto sm:min-w-32">
-              Sign in
-            </Button>
+            <Button className="mt-1">Sign in</Button>
           </SignInButton>
         </div>
       </SignedOut>

@@ -206,7 +206,7 @@ export default function BookListItem({ book }: Props) {
     .join(" · ");
 
   return (
-    <article className="relative flex flex-col gap-3 border-b border-border p-3 sm:p-4 md:flex-row md:items-center md:gap-4 md:hover:bg-muted/50">
+    <article className="relative flex flex-col gap-3 border-b border-foreground/12 px-1 py-4 sm:px-2 md:flex-row md:items-center md:gap-5 md:hover:bg-muted/40">
       <div className="flex min-w-0 flex-1 gap-3 sm:gap-4">
         <BookCover src={book.book?.image || fallbackCover} className="w-16 shrink-0 sm:w-20 md:w-24" />
 
@@ -251,7 +251,7 @@ export default function BookListItem({ book }: Props) {
             </div>
           ) : (
             <>
-              <h3 className="line-clamp-2 text-base font-semibold leading-snug sm:text-lg">
+              <h3 className="line-clamp-2 font-display text-base font-bold leading-snug tracking-tight sm:text-lg">
                 {hasHardcoverId ? (
                   // after:inset-0 stretches the link over the whole card
                   <Link href={`/book/${hardcoverId}`} className="underline-offset-4 after:absolute after:inset-0 hover:underline">
@@ -262,8 +262,12 @@ export default function BookListItem({ book }: Props) {
                 )}
               </h3>
               <p className="text-sm text-muted-foreground">{book.author?.name}</p>
-              {book.book?.seriesName && <p className="text-sm text-muted-foreground">{book.book.seriesName}</p>}
-              {meta && <p className="text-xs text-muted-foreground">{meta}</p>}
+              {book.book?.seriesName && (
+                <p className="mono-label mt-0.5 text-[10px] text-muted-foreground/80">
+                  {book.book.seriesName}
+                </p>
+              )}
+              {meta && <p className="mono-label mt-0.5 text-[10px] text-muted-foreground/80">{meta}</p>}
             </>
           )}
 
@@ -291,7 +295,7 @@ export default function BookListItem({ book }: Props) {
           </SheetTrigger>
           <SheetContent
             side="bottom"
-            className="rounded-t-2xl pb-[calc(1rem+env(safe-area-inset-bottom))]"
+            className="rounded-t-md pb-[calc(1rem+env(safe-area-inset-bottom))]"
           >
             <SheetHeader className="text-left">
               <SheetTitle className="line-clamp-2">{book.book.title}</SheetTitle>

@@ -17,13 +17,22 @@ const config: Config = {
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        serif: [
-          "var(--font-fraunces)",
-          "Georgia",
-          "Times New Roman",
-          "serif",
+        sans: ["var(--font-archivo)", "system-ui", "sans-serif"],
+        display: ["var(--font-archivo)", "system-ui", "sans-serif"],
+        mono: [
+          "var(--font-space-mono)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "monospace",
         ],
+        // Legacy alias: existing headings use `font-serif`. Point them at the
+        // editorial display face until each surface is migrated.
+        serif: ["var(--font-archivo)", "system-ui", "sans-serif"],
+      },
+      boxShadow: {
+        hard: "3px 3px 0 hsl(var(--foreground))",
+        "hard-sm": "2px 2px 0 hsl(var(--foreground))",
+        paper: "0 1px 0 hsl(var(--foreground) / 0.05)",
       },
       animation: {
         "fade-in-grow": "fade-in 400ms, grow 400ms",
@@ -61,6 +70,8 @@ const config: Config = {
         background: hsl("--background"),
         foreground: hsl("--foreground"),
         text: hsl("--foreground"),
+        paper: hsl("--background"),
+        ink: hsl("--foreground"),
         navbar: {
           DEFAULT: hsl("--navbar"),
           foreground: hsl("--navbar-foreground"),
@@ -92,6 +103,12 @@ const config: Config = {
         destructive: {
           DEFAULT: hsl("--destructive"),
           foreground: hsl("--destructive-foreground"),
+        },
+        rule: hsl("--rule"),
+        stamp: hsl("--stamp"),
+        highlight: {
+          DEFAULT: hsl("--highlight"),
+          foreground: hsl("--highlight-foreground"),
         },
         border: hsl("--border"),
         input: hsl("--input"),

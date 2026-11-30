@@ -185,18 +185,18 @@ export default function Track({ books, totalCount }: Props) {
   };
 
   const PaginationControls = () => (
-    <div className="mt-6 flex flex-col gap-3 rounded-lg bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
-      <div className="text-sm text-muted-foreground">
+    <div className="mt-6 flex flex-col gap-4 border border-foreground/20 bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mono-label text-[9px] text-muted-foreground">
         <span>
           Showing {totalBooks === 0 ? 0 : startIndex + 1}-
-          {Math.min(endIndex, totalBooks)} of {totalBooks} books
+          {Math.min(endIndex, totalBooks)} of {totalBooks}
         </span>
       </div>
 
       <div className="flex items-center justify-between gap-2 sm:justify-center">
         <Button
           variant="outline"
-          className="min-h-11 min-w-11 px-3"
+          className="min-h-11 min-w-11 px-3 text-[10px]"
           aria-label="Previous page"
           onClick={() => goToPage(currentPage - 1)}
           disabled={currentPage === 1}
@@ -205,7 +205,7 @@ export default function Track({ books, totalCount }: Props) {
           <span className="hidden sm:inline">Previous</span>
         </Button>
 
-        <span className="min-w-16 text-center text-sm font-medium tabular-nums sm:hidden">
+        <span className="min-w-16 text-center font-mono text-[11px] tracking-[0.12em] sm:hidden">
           {currentPage} / {totalPages}
         </span>
 
@@ -217,10 +217,10 @@ export default function Track({ books, totalCount }: Props) {
               onClick={() => goToPage(pageNum)}
               aria-current={pageNum === currentPage ? "page" : undefined}
               className={cn(
-                "min-h-11 min-w-11 rounded-md border px-3 text-sm transition-colors",
+                "min-h-11 min-w-11 rounded-sm border px-3 font-mono text-[11px] transition-colors",
                 pageNum === currentPage
-                  ? "border-primary bg-primary text-white"
-                  : "border-border hover:bg-accent"
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-foreground/20 hover:bg-muted"
               )}
             >
               {pageNum}
@@ -230,7 +230,7 @@ export default function Track({ books, totalCount }: Props) {
 
         <Button
           variant="outline"
-          className="min-h-11 min-w-11 px-3"
+          className="min-h-11 min-w-11 px-3 text-[10px]"
           aria-label="Next page"
           onClick={() => goToPage(currentPage + 1)}
           disabled={currentPage === totalPages}
@@ -241,8 +241,11 @@ export default function Track({ books, totalCount }: Props) {
       </div>
 
       <div className="flex items-center justify-between gap-2 sm:justify-end">
-        <label className="text-sm text-muted-foreground" htmlFor="track-page-size">
-          Page size:
+        <label
+          className="mono-label text-[9px] text-muted-foreground"
+          htmlFor="track-page-size"
+        >
+          Page size
         </label>
         <div id="track-page-size" className="w-24">
           <FilterTrack
@@ -257,9 +260,23 @@ export default function Track({ books, totalCount }: Props) {
 
   return (
     <div className="w-full">
+      <header className="mb-6 border-b border-foreground/20 pb-4">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow text-muted-foreground">The Collection</p>
+            <h1 className="display-xl mt-2 text-4xl text-foreground sm:text-5xl">
+              Track
+            </h1>
+          </div>
+          <span className="mono-label text-[10px] text-muted-foreground">
+            {totalBooks} {totalBooks === 1 ? "book" : "books"}
+          </span>
+        </div>
+      </header>
+
       <nav
         aria-label="Filter by reading status"
-        className="flex w-full gap-1 overflow-x-auto overflow-y-hidden rounded-xl bg-card p-1 no-scrollbar"
+        className="no-scrollbar flex w-full overflow-x-auto border border-foreground/20 bg-card"
       >
         {statusOptions.map((option) => {
           const active = currentStatus === option.value;
@@ -275,11 +292,11 @@ export default function Track({ books, totalCount }: Props) {
               scroll={false}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "inline-flex min-h-11 shrink-0 items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "inline-flex min-h-11 shrink-0 items-center border-r border-foreground/15 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors last:border-r-0",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
                 active
-                  ? "bg-primary text-white shadow-sm"
-                  : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                  ? "bg-foreground text-background"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
               {option.label}
@@ -288,52 +305,60 @@ export default function Track({ books, totalCount }: Props) {
         })}
       </nav>
 
-      <div className="mt-4 flex flex-col justify-between gap-3 md:flex-row md:items-center">
-        <div className="w-full md:w-72">
+      <div className="mt-4 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="w-full md:w-64">
+          <p className="mono-label mb-1.5 text-[9px] text-muted-foreground">
+            Sort by
+          </p>
           <FilterTrack
             options={options}
             selected={selected}
             setSelected={setFilterSelection}
           />
         </div>
-        <div className="flex justify-end gap-2">
-          <IconButton
-            icon={<CardIcon />}
-            handleClick={() => switchView(viewOptions[0])}
-            styles={""}
-            tooltipText={viewOptions[0]}
-            active={selectedView === viewOptions[0]}
-          />
-          <div className="hidden md:block">
+        <div>
+          <p className="mono-label mb-1.5 hidden text-right text-[9px] text-muted-foreground md:block">
+            View
+          </p>
+          <div className="flex justify-end gap-2">
             <IconButton
-              icon={<ListIcon />}
-              handleClick={() => switchView(viewOptions[1])}
+              icon={<CardIcon />}
+              handleClick={() => switchView(viewOptions[0])}
               styles={""}
-              tooltipText={viewOptions[1]}
-              active={selectedView === viewOptions[1]}
+              tooltipText={viewOptions[0]}
+              active={selectedView === viewOptions[0]}
+            />
+            <div className="hidden md:block">
+              <IconButton
+                icon={<ListIcon />}
+                handleClick={() => switchView(viewOptions[1])}
+                styles={""}
+                tooltipText={viewOptions[1]}
+                active={selectedView === viewOptions[1]}
+              />
+            </div>
+            <IconButton
+              icon={<ShelfIcon />}
+              handleClick={() => switchView(viewOptions[2])}
+              styles={""}
+              tooltipText={viewOptions[2]}
+              active={selectedView === viewOptions[2]}
+            />
+            <IconButton
+              icon={<SpinesIcon />}
+              handleClick={() => switchView(viewOptions[3])}
+              styles={""}
+              tooltipText={viewOptions[3]}
+              active={selectedView === viewOptions[3]}
+            />
+            <IconButton
+              icon={<CrazyViewIcon />}
+              handleClick={() => switchView(viewOptions[4])}
+              styles={""}
+              tooltipText={viewOptions[4]}
+              active={selectedView === viewOptions[4]}
             />
           </div>
-          <IconButton
-            icon={<ShelfIcon />}
-            handleClick={() => switchView(viewOptions[2])}
-            styles={""}
-            tooltipText={viewOptions[2]}
-            active={selectedView === viewOptions[2]}
-          />
-          <IconButton
-            icon={<SpinesIcon />}
-            handleClick={() => switchView(viewOptions[3])}
-            styles={""}
-            tooltipText={viewOptions[3]}
-            active={selectedView === viewOptions[3]}
-          />
-          <IconButton
-            icon={<CrazyViewIcon />}
-            handleClick={() => switchView(viewOptions[4])}
-            styles={""}
-            tooltipText={viewOptions[4]}
-            active={selectedView === viewOptions[4]}
-          />
         </div>
       </div>
 

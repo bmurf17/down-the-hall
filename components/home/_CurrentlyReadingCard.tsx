@@ -98,44 +98,46 @@ export default function CurrentlyReadingCard({ userData }: Props) {
   const activeBook = localUserData.books[activeBookIndex];
 
   return (
-    <Card className="relative overflow-hidden border-2 border-[#d8c7ad] bg-[#fbf7ee] p-4 text-card-foreground shadow-[0_10px_25px_-18px_rgba(45,30,15,0.8)] sm:p-6">
+    <Card className="relative overflow-hidden rounded-md border-foreground/20 p-0 shadow-[4px_4px_0_hsl(var(--foreground)/0.10)]">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-40"
+        className="pointer-events-none absolute inset-0 opacity-70"
         style={{
           backgroundImage:
-            "repeating-linear-gradient(to bottom, transparent 0, transparent 27px, #d8c7ad 28px)",
+            "repeating-linear-gradient(to bottom, transparent 0, transparent 27px, hsl(var(--foreground) / 0.06) 28px)",
         }}
       />
 
-      <div className="relative">
-        <div className="mb-3 flex items-start justify-between gap-3">
+      <div className="relative flex items-center justify-between gap-3 border-b border-foreground/15 px-4 py-2.5">
+        <p className="eyebrow text-[9px] text-muted-foreground">
+          Down The Hall Library
+        </p>
+        <span className="mono-label text-[9px] text-muted-foreground">
+          Checkout
+        </span>
+      </div>
+
+      <div className="relative p-4 sm:p-5">
+        <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8a7358]">
-              Down The Hall Library
+            <p className="eyebrow text-[9px] text-muted-foreground">
+              Currently Reading
             </p>
-            <h2 className="mt-1 text-xl font-semibold  text-[#8a7358]">Currently Reading</h2>
+            <h3 className="display-md mt-1 text-lg">
+              {hasBooks ? "On The Nightstand" : "The Shelf Is Quiet"}
+            </h3>
           </div>
-          <div
-            aria-hidden
-            className="rotate-[-7deg] rounded-sm border-2 border-secondary/70 px-2 py-1 text-center text-secondary/80"
-          >
-            <span className="block text-[9px] font-bold uppercase tracking-[0.2em]">
-              Due
-            </span>
-            <span className="block text-[11px] font-semibold leading-tight">
-              21 days
-            </span>
+          <div aria-hidden className="stamp shrink-0 rounded-sm px-2 py-1 text-center">
+            <span className="block text-[8px] tracking-[0.2em]">Due</span>
+            <span className="block text-[11px] leading-tight">21 days</span>
           </div>
         </div>
 
         {justFinished ? (
           <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
-            <div className="motion-safe:animate-stamp-in rounded-full border-4 border-secondary bg-[#fbf7ee]/90 px-6 py-5 text-center text-secondary shadow-lg">
-              <span className="block font-serif text-2xl font-bold uppercase tracking-wide">
-                Finished
-              </span>
-              <span className="mt-1 block max-w-40 truncate text-xs font-medium">
+            <div className="stamp motion-safe:animate-stamp-in rounded-sm bg-card/95 px-6 py-4 text-center shadow-lg">
+              <span className="block text-2xl">Finished</span>
+              <span className="mt-1 block max-w-40 truncate text-[10px] normal-case tracking-normal">
                 {justFinished}
               </span>
             </div>
@@ -151,41 +153,44 @@ export default function CurrentlyReadingCard({ userData }: Props) {
               />
             </div>
 
-            <div className="mt-3 border-t border-dashed border-[#c9b89d] pt-3">
-              <div className="flex items-center justify-between gap-3 text-[11px] font-medium uppercase tracking-wide text-[#806b52]">
-                <span>Reading progress</span>
-                <span>{activeBook?.pageCount ? `${activeBook.pageCount} pages` : "In progress"}</span>
+            <div className="mt-4 border-t border-dashed border-foreground/25 pt-3">
+              <div className="flex items-center justify-between gap-3">
+                <span className="eyebrow text-[9px] text-muted-foreground">
+                  Reading Progress
+                </span>
+                <span className="mono-label text-[9px] text-muted-foreground">
+                  {activeBook?.pageCount
+                    ? `${activeBook.pageCount} pages`
+                    : "In progress"}
+                </span>
               </div>
-              <div
-                aria-hidden
-                className="relative mt-2 h-1.5 rounded-full bg-[#e6dac6]"
-              >
-                <div className="absolute left-0 top-1/2 h-3 w-1 -translate-y-1/2 rounded-full bg-secondary/70" />
+              <div className="relative mt-2 h-2 border border-foreground/20 bg-muted">
+                <div className="absolute inset-y-0 left-0 w-1 bg-foreground" />
               </div>
             </div>
 
             <div className="mt-4 grid grid-cols-2 gap-3">
-              <Button
-                onClick={() => updateBook(1)}
-                disabled={isPending}
-                className="min-h-11"
-              >
+              <Button onClick={() => updateBook(1)} disabled={isPending}>
                 Finished
               </Button>
               <Button
                 variant="outline"
                 onClick={() => updateBook(3)}
                 disabled={isPending}
-                className="min-h-11"
               >
                 Not Finishing
               </Button>
             </div>
           </>
         ) : (
-          <p className="text-center text-sm text-muted-foreground">
-            No books currently being read
-          </p>
+          <div className="flex flex-col items-start gap-2 py-4">
+            <p className="text-sm text-muted-foreground">
+              No books currently being read.
+            </p>
+            <Button asChild variant="outline" size="sm">
+              <Link href="/find">Find a book</Link>
+            </Button>
+          </div>
         )}
       </div>
     </Card>

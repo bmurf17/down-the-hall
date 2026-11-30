@@ -1,7 +1,6 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { addBookNote } from "@/functions/addBookNote";
 import { useToast } from "@/hooks/use-toast";
@@ -51,63 +50,73 @@ export default function Notes({ dbBookInfo }: Props) {
       setIsSaving(false);
     }
   };
+
+  const notes = dbBookInfo?.book_notes || [];
+
   return (
-    <>
-      <>
-        <div className="max-w-2xl p-4 sm:p-0">
-          <div className="mb-4 space-y-2">
-            <Textarea
-              className="min-h-28"
-              placeholder="Enter your note"
-              value={newNote}
-              onChange={(e) => setNewNote(e.target.value)}
-            />
-            <Input
-              type="number"
-              inputMode="numeric"
-              className="min-h-11"
-              placeholder="Page number (optional)"
-              value={pageNumber || ""}
-              onChange={(e) =>
-                setPageNumber(e.target.value ? parseInt(e.target.value) : null)
-              }
-            />
-            <div className="flex justify-end">
-              <Button
-                className="min-h-11"
-                onClick={handleAddNote}
-                disabled={isSaving}
-              >
-                Add Note
-              </Button>
-            </div>
-          </div>
-          {(dbBookInfo?.book_notes || []).length > 0 ? (
-            <div className="space-y-4">
-              {dbBookInfo?.book_notes?.map((note) => (
-                <Card key={note?.id}>
-                  <CardHeader>
-                    <CardTitle>Note {note?.id}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p>{note?.note}</p>
-                    <div className="mt-2 text-sm text-muted-foreground">
-                      <p>Page: {note?.pageNumber || "N/A"}</p>
-                      <p>Series: {note?.series || "N/A"}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          ) : (
-            <EmptyState
-              icon={BookOpen}
-              title="No notes yet"
-              description="Add a thought or a page reference above."
-            />
-          )}
+    <div className="max-w-2xl">
+      <div className="space-y-3">
+        <p className="eyebrow text-[9px] text-muted-foreground">New note</p>
+        <Textarea
+          className="min-h-28"
+          placeholder="Write a thought, a line you want to keep, or a question."
+          value={newNote}
+          onChange={(e) => setNewNote(e.target.value)}
+        />
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <Input
+            type="number"
+            inputMode="numeric"
+            className="min-h-11 sm:max-w-40"
+            placeholder="Page (optional)"
+            value={pageNumber || ""}
+            onChange={(e) =>
+              setPageNumber(e.target.value ? parseInt(e.target.value) : null)
+            }
+          />
+          <Button
+            className="min-h-11 sm:ml-auto"
+            onClick={handleAddNote}
+            disabled={isSaving}
+          >
+            {isSaving ? "Saving…" : "Add note"}
+          </Button>
         </div>
-      </>
-    </>
+      </div>
+
+      {notes.length > 0 ? (
+        <ol className="mt-8 border-t border-foreground/20">
+          {notes.map((note, index) => (
+            <li
+              key={note?.id ?? index}
+              className="border-b border-foreground/12 py-4"
+            >
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="mono-label text-[9px] text-muted-foreground">
+                  Note {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="mono-label text-[9px] text-muted-foreground">
+                  {note?.pageNumber ? `Page ${note.pageNumber}` : "—"}
+                </span>
+              </div>
+              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-foreground/90">
+                {note?.note}
+              </p>
+              {note?.series ? (
+                <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
+                  {note.series}
+                </p>
+              ) : null}
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <EmptyState
+          icon={BookOpen}
+          title="No notes yet"
+          description="Add a thought or a page reference above."
+        />
+      )}
+    </div>
   );
 }

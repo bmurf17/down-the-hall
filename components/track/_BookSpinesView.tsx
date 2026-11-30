@@ -113,14 +113,16 @@ function BookSpine({ book }: { book: Book }) {
   const spine = (
     <>
       <div
-        className="pointer-events-none absolute bottom-[calc(100%+0.6rem)] left-1/2 z-30 w-max max-w-56 -translate-x-1/2 translate-y-1 scale-95 rounded-md bg-popover px-3 py-2 text-left opacity-0 shadow-lg ring-1 ring-border transition duration-200 group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+        className="pointer-events-none absolute bottom-[calc(100%+0.6rem)] left-1/2 z-30 w-max max-w-56 -translate-x-1/2 translate-y-1 scale-95 rounded-sm border border-foreground/20 bg-popover px-3 py-2 text-left opacity-0 shadow-hard-sm transition duration-200 group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
         aria-hidden="true"
       >
-        <p className="font-serif text-sm font-semibold leading-tight text-foreground">
+        <p className="font-display text-sm font-bold leading-tight text-foreground">
           {title}
         </p>
         {author ? (
-          <p className="mt-0.5 text-xs text-muted-foreground">{author}</p>
+          <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+            {author}
+          </p>
         ) : null}
       </div>
 
@@ -151,7 +153,7 @@ function BookSpine({ book }: { book: Book }) {
 
         <div className="absolute inset-0 flex items-center justify-center px-1 py-5">
           <span
-            className="max-h-full overflow-hidden whitespace-nowrap font-serif font-semibold uppercase tracking-[0.1em] [writing-mode:vertical-rl] rotate-180"
+            className="max-h-full overflow-hidden whitespace-nowrap font-display font-bold uppercase tracking-[0.1em] [writing-mode:vertical-rl] rotate-180"
             style={{ color: palette.ink, fontSize: `${fontSize}px` }}
           >
             {title}
