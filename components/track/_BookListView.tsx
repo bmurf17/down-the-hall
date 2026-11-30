@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Book } from "@/types/book";
+import { readingStatusString } from "@/types/enums/statusEnum";
 import { BookCover } from "../shared/BookCover";
 
 const ALL_COLUMNS = [
@@ -29,17 +30,29 @@ export default function BookListView({ books }: { books: Book[] }) {
           <BookCover
             src={book.book?.image}
             alt={book.book?.title}
-            className="w-16 transition-all hover:ring-2 hover:ring-ring"
+            className="w-14"
           />
         );
       case "title":
-        return book.book?.title;
+        return (
+          <span className="font-display font-bold tracking-tight">
+            {book.book?.title}
+          </span>
+        );
       case "author":
-        return book.author?.name;
+        return <span className="text-muted-foreground">{book.author?.name}</span>;
       case "pageCount":
-        return book.book?.pageCount;
-      case "status":
-        return book.book?.status;
+        return <span className="font-mono text-xs">{book.book?.pageCount}</span>;
+      case "status": {
+        const status = book.book?.status;
+        return (
+          <span className="font-mono text-[10px] uppercase tracking-[0.1em]">
+            {typeof status === "number"
+              ? readingStatusString[status] ?? status
+              : "—"}
+          </span>
+        );
+      }
       case "releaseYear":
         return book.book?.releaseYear;
       case "seriesName":
@@ -70,40 +83,45 @@ export default function BookListView({ books }: { books: Book[] }) {
   };
 
   return (
-    <div className="w-full">
-      <fieldset className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <legend className="text-sm font-medium">Select Columns:</legend>
+    <div className="w-full pb-1">
+      <fieldset className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-foreground/15 pb-3">
+        <legend className="mono-label mb-2 w-full text-[9px] text-muted-foreground">
+          Columns
+        </legend>
         {ALL_COLUMNS.map((column) => {
           const isRequired = DEFAULT_COLUMNS.includes(column.key);
 
           return (
             <label
               key={column.key}
-              className="flex min-h-11 cursor-pointer items-center gap-2 text-sm"
+              className={`flex min-h-9 cursor-pointer items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] ${
+                isRequired ? "text-muted-foreground/60" : "text-muted-foreground"
+              }`}
             >
               <input
                 type="checkbox"
-                className="size-5 accent-primary"
+                className="size-4 accent-[hsl(var(--foreground))]"
                 checked={selectedColumns.includes(column.key)}
                 disabled={isRequired}
                 onChange={() => toggleColumn(column.key)}
               />
               {column.label}
-              {isRequired && " (Required)"}
             </label>
           );
         })}
       </fieldset>
 
-      {/* Book List Table */}
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse border border-gray-300">
+      <div className="overflow-x-auto border border-foreground/20">
+        <table className="w-full border-collapse">
           <thead>
-            <tr className="border-b border-gray-300 text-left text-sm">
+            <tr className="border-b border-foreground/20 bg-muted/50 text-left">
               {selectedColumns.map((columnKey) => {
                 const column = ALL_COLUMNS.find((col) => col.key === columnKey);
                 return column ? (
-                  <th key={columnKey} className="px-4 py-3 font-semibold">
+                  <th
+                    key={columnKey}
+                    className="px-4 py-3 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-muted-foreground"
+                  >
                     {column.label}
                   </th>
                 ) : null;
@@ -114,10 +132,10 @@ export default function BookListView({ books }: { books: Book[] }) {
             {books.map((book, index) => (
               <tr
                 key={index}
-                className="border-y border-gray-300 text-sm font-medium hover:bg-gray-50 md:text-base"
+                className="border-b border-foreground/12 text-sm hover:bg-muted/40 last:border-b-0"
               >
                 {selectedColumns.map((columnKey) => (
-                  <td key={columnKey} className="px-4 py-2">
+                  <td key={columnKey} className="px-4 py-2.5">
                     {renderColumn(book, columnKey)}
                   </td>
                 ))}

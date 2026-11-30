@@ -115,6 +115,18 @@ export default async function Home() {
 
   return (
     <PageShell>
+      <header className="mb-5 border-b border-foreground/20 pb-3 sm:mb-6">
+        <div className="flex items-end justify-between gap-4">
+          <p className="eyebrow text-muted-foreground">A Reading Log</p>
+          <span className="mono-label text-[10px] text-muted-foreground">
+            {new Intl.DateTimeFormat("en-US", {
+              month: "short",
+              day: "numeric",
+              year: "numeric",
+            }).format(new Date())}
+          </span>
+        </div>
+      </header>
       <PullToRefresh>
         <CentralDisplay
           books={trendingBooks}

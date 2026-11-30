@@ -241,22 +241,26 @@ export default function NavBar() {
             leaveFrom="translate-x-0"
             leaveTo="-translate-x-full"
           >
-            <div className="relative z-10 flex h-full w-64 flex-col border-r-2 border-foreground bg-background">
-              <button
-                type="button"
-                className="absolute right-2 top-2 flex h-11 items-center gap-1.5 rounded-sm px-3 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                onClick={closeMenu}
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-                Close
-              </button>
-              <div className="border-b border-foreground/15 px-5 py-5">
-                <span className="wordmark block text-base text-foreground">
-                  Down The Hall
-                </span>
-                <span className="eyebrow mt-2 block text-muted-foreground">
-                  A Reading Log
-                </span>
+            <div className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r-2 border-foreground bg-background">
+              <div className="border-b border-foreground/15 px-4 py-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <span className="wordmark block text-base text-foreground">
+                      Down The Hall
+                    </span>
+                    <span className="eyebrow mt-2 block text-[9px] text-muted-foreground">
+                      A Reading Log
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="Close navigation menu"
+                    className="flex size-11 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                    onClick={closeMenu}
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
               <div className="flex-1 overflow-y-auto">
                 <SignedIn>

@@ -15,18 +15,18 @@ export default function TrendingDisplay({ books }: Props) {
     return (
       <div
         role="status"
-        className="flex flex-col items-center px-4 py-10 text-center"
+        className="flex flex-col items-center border border-foreground/15 bg-card px-5 py-10 text-center"
       >
-        <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-muted">
-          <BookOpen className="size-7 text-muted-foreground" aria-hidden />
+        <div className="mb-4 flex size-12 items-center justify-center border border-foreground/20 bg-background">
+          <BookOpen className="size-6 text-muted-foreground" aria-hidden />
         </div>
-        <h3 className="mb-1 text-lg font-medium">
+        <h3 className="display-md mb-2 text-sm">
           No trending books right now
         </h3>
         <p className="max-w-xs text-sm text-muted-foreground">
           We couldn&apos;t load trending books. Try again in a moment.
         </p>
-        <Button className="mt-4 min-h-11" onClick={() => router.refresh()}>
+        <Button className="mt-5" onClick={() => router.refresh()}>
           Try again
         </Button>
       </div>

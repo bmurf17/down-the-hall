@@ -22,18 +22,18 @@ export function EmptyState({
     <div
       role="status"
       className={cn(
-        "flex flex-col items-center px-4 py-10 text-center",
+        "flex flex-col items-center px-5 py-12 text-center",
         className
       )}
     >
-      <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-muted">
-        <Icon className="size-7 text-muted-foreground" aria-hidden />
+      <div className="mb-4 flex size-12 items-center justify-center border border-foreground/20 bg-card">
+        <Icon className="size-6 text-muted-foreground" aria-hidden />
       </div>
-      <h3 className="mb-1 text-lg font-medium">{title}</h3>
+      <h3 className="display-md mb-2 text-sm">{title}</h3>
       {description ? (
         <p className="max-w-xs text-sm text-muted-foreground">{description}</p>
       ) : null}
-      {action ? <div className="mt-4">{action}</div> : null}
+      {action ? <div className="mt-5">{action}</div> : null}
     </div>
   );
 }
