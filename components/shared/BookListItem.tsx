@@ -262,7 +262,11 @@ export default function BookListItem({ book }: Props) {
                 )}
               </h3>
               <p className="text-sm text-muted-foreground">{book.author?.name}</p>
-              {book.book?.seriesName && <p className="text-sm text-muted-foreground">{book.book.seriesName}</p>}
+              {book.book?.seriesName && (
+                <p className="mono-label mt-0.5 text-[10px] text-muted-foreground/80">
+                  {book.book.seriesName}
+                </p>
+              )}
               {meta && <p className="mono-label mt-0.5 text-[10px] text-muted-foreground/80">{meta}</p>}
             </>
           )}

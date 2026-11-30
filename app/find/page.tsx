@@ -3,9 +3,11 @@ import { enhancedSearchBooks } from "@/lib/books/openlibrary";
 import Find from "@/components/find/Find";
 import BookListItem from "@/components/shared/BookListItem";
 import { BookCoverGrid } from "@/components/shared/BookCoverGrid";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { EmptyState } from "@/components/shared/EmptyState";
+import { SectionHeader } from "@/components/shared/SectionHeader";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Book } from "@/types/book";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, SearchX } from "lucide-react";
 import { Suspense } from "react";
 
 interface Props {
@@ -21,71 +23,99 @@ async function BookResults({ searchTitle }: { searchTitle: string }) {
       limit: 5,
     });
 
-    if (convertedData?.length === 0 && searchTitle) {
+    if (convertedData == null) {
+      return <SearchError />;
+    }
+
+    if (convertedData.length === 0) {
       return (
-        <Alert variant="default" className="mt-4">
-          <AlertCircle className="h-4 w-4" />
-          <AlertTitle>No books found</AlertTitle>
-          <AlertDescription>
-            We could not find any books matching {searchTitle}. Try adjusting
-            your search terms.
-          </AlertDescription>
-        </Alert>
+        <EmptyState
+          icon={SearchX}
+          title="No books found"
+          description={`Nothing in the catalogue matched “${searchTitle}”. Try a different title or author.`}
+          className="mt-2 border border-dashed border-foreground/20 bg-card/50"
+        />
       );
     }
 
-    if (convertedData != null) {
-      const results = convertedData.filter(
-        (book) =>
-          book.book?.image &&
-          book.book.image !== "" &&
-          !book.book.image.toLowerCase().includes("hardcover")
-      );
-
-      return (
-        <div className="flex flex-col gap-4">
-          {results.length > 0 && (
-            <div className="motion-safe:animate-fade-in-grow rounded-xl bg-card p-3 ring-white/60 ring-offset-2 ring-offset-blue-400 focus:outline-none focus:ring-2">
-              {/* Cover-forward on phones, full rows from md up. */}
-              <BookCoverGrid books={results} />
-              <div className="hidden flex-col gap-2 md:flex">
-                {results.map((book) => (
-                  <BookListItem book={book} key={book.book?.hardcoverId} />
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      );
-    }
-  } catch (error) {
-    return (
-      <Alert variant="destructive" className="mt-4">
-        <AlertCircle className="h-4 w-4" />
-        <AlertTitle>Error</AlertTitle>
-        <AlertDescription>
-          Failed to fetch books. Please try again.
-        </AlertDescription>
-      </Alert>
+    const results = convertedData.filter(
+      (book) =>
+        book.book?.image &&
+        book.book.image !== "" &&
+        !book.book.image.toLowerCase().includes("hardcover")
     );
+
+    if (results.length === 0) {
+      return (
+        <EmptyState
+          icon={SearchX}
+          title="No books found"
+          description={`Nothing in the catalogue matched “${searchTitle}”. Try a different title or author.`}
+          className="mt-2 border border-dashed border-foreground/20 bg-card/50"
+        />
+      );
+    }
+
+    return (
+      <div className="flex flex-col gap-3 motion-safe:animate-fade-in-grow">
+        <SectionHeader
+          index={`${results.length} ${results.length === 1 ? "result" : "results"}`}
+          title="Results"
+          className="mt-1"
+        />
+        {/* Cover-forward on phones, full rows from md up. */}
+        <BookCoverGrid books={results} />
+        <div className="hidden flex-col md:flex">
+          {results.map((book) => (
+            <BookListItem book={book} key={book.book?.hardcoverId} />
+          ))}
+        </div>
+      </div>
+    );
+  } catch {
+    return <SearchError />;
   }
+}
+
+function SearchError() {
+  return (
+    <div
+      role="alert"
+      className="mt-2 flex items-start gap-3 border border-stamp/40 border-l-4 border-l-stamp bg-card px-4 py-3"
+    >
+      <AlertCircle className="mt-0.5 size-4 shrink-0 text-stamp" aria-hidden />
+      <div>
+        <p className="display-md text-xs text-foreground">Search unavailable</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          We couldn&apos;t reach the catalogue. Please try again.
+        </p>
+      </div>
+    </div>
+  );
 }
 
 function LoadingResults() {
   return (
-    <div className="w-full grid grid-cols-1 gap-6 mt-4">
-      {[...Array(4)].map((_, i) => (
-        <div key={i} className="animate-pulse">
-          <div className="flex gap-4">
-            <div className="bg-gray-200 rounded-lg h-32 w-24" />
-            <div className="flex-1 space-y-3 py-1">
-              <div className="h-4 bg-gray-200 rounded w-3/4" />
-              <div className="h-4 bg-gray-200 rounded w-1/2" />
-              <div className="h-4 bg-gray-200 rounded w-1/4" />
+    <div className="mt-2 flex flex-col gap-3">
+      <div className="flex items-end justify-between border-b border-foreground/20 pb-2">
+        <Skeleton className="h-4 w-24" />
+        <Skeleton className="h-3 w-16" />
+      </div>
+      <div className="flex flex-col">
+        {Array.from({ length: 4 }).map((_, index) => (
+          <div
+            key={index}
+            className="flex gap-3 border-b border-foreground/12 py-4 last:border-0"
+          >
+            <Skeleton className="aspect-[2/3] w-14 shrink-0" />
+            <div className="flex-1 space-y-2 py-1">
+              <Skeleton className="h-4 w-2/3" />
+              <Skeleton className="h-3 w-1/3" />
+              <Skeleton className="h-2.5 w-1/2" />
             </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }
