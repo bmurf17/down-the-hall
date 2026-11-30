@@ -1,16 +1,23 @@
 import PageShell from "@/components/shared/Page";
 import Goals from "@/components/goals/Goals";
+import { EmptyState } from "@/components/shared/EmptyState";
 import { currentUser } from "@clerk/nextjs/server";
 import { getUserGoals } from "@/lib/queries/goals";
+import { Target } from "lucide-react";
 
-export default async function StatsPage() {
+export default async function GoalsPage() {
   const user = await currentUser();
 
   if (!user || !user.id) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-lg">User not logged in</p>
-      </div>
+      <PageShell>
+        <EmptyState
+          icon={Target}
+          title="Goals are for members"
+          description="Sign in to set a reading goal and track your year."
+          className="min-h-[50vh] justify-center"
+        />
+      </PageShell>
     );
   }
 
